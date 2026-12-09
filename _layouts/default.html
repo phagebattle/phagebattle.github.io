@@ -1,47 +1,79 @@
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>{{ page.title }} - BATTLE</title>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{ page.title }} — Team BATTLE</title>
+{% if page.description %}<meta name="description" content="{{ page.description }}" />{% endif %}
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v=20261209b" />
 </head>
-<body class="{{ page.body_class }} is-preload">
-    <div id="page-wrapper">
 
-        <section id="header">
-            <div class="container">
+<!--
+  NOTE: the five top-level pages (index, research, timeline, team, contact) are
+  plain HTML with no YAML front matter, so Jekyll copies them through verbatim
+  and this layout is NOT used by them. It is kept in sync with their markup so
+  that any future page built with `layout: default` matches the rest of the site.
+-->
 
-                <h1 id="logo"><a href="{{ '/' | relative_url }}">BATTLE</a></h1>
-                <p>Deep learning for enhanced phage therapy</p>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-                <nav id="nav">
-                    <ul>
-                        <li><a class="icon solid fa-home {% if page.url == '/' %}active{% endif %}" href="{{ '/' | relative_url }}"><span>Home</span></a></li>
-                        <li><a class="icon solid fa-flask {% if page.url == '/research/' %}active{% endif %}" href="{{ '/research/' | relative_url }}"><span>Research</span></a></li>
-                        <li><a class="icon solid fa-chart-line {% if page.url == '/timeline/' %}active{% endif %}" href="{{ '/timeline/' | relative_url }}"><span>Progress</span></a></li>
-                        <li><a class="icon solid fa-users {% if page.url == '/team/' %}active{% endif %}" href="{{ '/team/' | relative_url }}"><span>Team</span></a></li>
-                        <li><a class="icon solid fa-envelope {% if page.url == '/contact/' %}active{% endif %}" href="{{ '/contact/' | relative_url }}"><span>Contact</span></a></li>
-                    </ul>
-                </nav>
-            </div>
-        </section>
+<header id="header">
+    <div class="container">
+        <p id="logo"><a href="{{ '/' | relative_url }}">BATTLE</a><span class="logo-sub">Gemstone Honors Program · University of Maryland</span></p>
+        <nav id="nav" aria-label="Primary">
+            <ul>
+                <li><a href="{{ '/index.html' | relative_url }}">Home</a></li>
+                <li><a href="{{ '/research.html' | relative_url }}">Research</a></li>
+                <li><a href="{{ '/timeline.html' | relative_url }}">Progress</a></li>
+                <li><a href="{{ '/team.html' | relative_url }}">Team</a></li>
+                <li><a href="{{ '/contact.html' | relative_url }}">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
 
-        {{ content }}
-
-        <section id="footer">
-            <div class="container">
-                <div id="copyright" class="container">
-                    <ul class="links">
-                        <li>&copy; {{ 'now' | date: "%Y" }} BATTLE Research Group. All rights reserved.</li>
-                        <li>Email: <a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
+<main id="main">
+    <div class="page-head">
+        <div class="container">
+            <h1>{{ page.title }}</h1>
+            {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+        </div>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <section class="section">
+        <div class="container">
+            {{ content }}
+        </div>
+    </section>
+</main>
+
+<footer id="footer">
+    <div class="container">
+        <div>
+            <p class="flabel">Team BATTLE</p>
+            <p>Gemstone Honors Program<br />University of Maryland, College Park</p>
+        </div>
+        <div>
+            <p class="flabel">Contact</p>
+            <ul>
+                <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+                <li><a href="https://www.instagram.com/gemsteambattle/">Instagram, @gemsteambattle</a></li>
+            </ul>
+        </div>
+        <div>
+            <p class="flabel">Pages</p>
+            <ul>
+                <li><a href="{{ '/research.html' | relative_url }}">Research</a></li>
+                <li><a href="{{ '/timeline.html' | relative_url }}">Progress</a></li>
+                <li><a href="{{ '/team.html' | relative_url }}">Team</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="container">
+        <p class="colophon">&copy; {{ 'now' | date: "%Y" }} Team BATTLE &middot; Gemstone Honors Program, University of Maryland</p>
+    </div>
+</footer>
+
 </body>
 </html>

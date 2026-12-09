@@ -29,3 +29,9 @@ Desktop.ini
 
 # Logs
 *.log
+# Large source media (web versions are derived from these and committed instead)
+assets/movie13.gif
+assets/images/dogood_teampic.jpg
+assets/images/present1.jpg
+assets/images/present2.jpg
+assets/images/marylandday.png

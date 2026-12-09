@@ -1,95 +1,199 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <title>Research - BATTLE</title>
-    <link rel="stylesheet" href="assets/css/main.css" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Research — Team BATTLE</title>
+<meta name="description" content="Why matching a phage to a patient's Staphylococcus aureus strain is slow, and what Team BATTLE's computational and experimental groups are doing about it." />
+<link rel="stylesheet" href="assets/css/main.css?v=20261209b" />
 </head>
-<body class="no-sidebar">
-    <div id="page-wrapper">
-        <section id="header">
-            <div class="container">
-                <h1 id="logo"><a href="index.html">BATTLE</a></h1>
-                <p>Deep learning for enhanced phage therapy</p>
-                <nav id="nav">
-                    <ul>
-                        <li><a href="index.html"><span>Home</span></a></li>
-                        <li><a class="active" href="research.html"><span>Research</span></a></li>
-                        <li><a href="timeline.html"><span>Progress</span></a></li>
-                        <li><a href="team.html"><span>Team</span></a></li>
-                        <li><a href="contact.html"><span>Contact</span></a></li>
-                    </ul>
-                </nav>
-            </div>
-        </section>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-        <section id="main">
-            <div class="container">
-                <div id="content">
-                    <header>
-                        <h2>Our Research</h2>
-                        <p>An integrated computational and experimental approach to improve phage therapy design.</p>
-                    </header>
-
-                    <section class="content-section">
-                        <h3>Motivation: the AMR challenge</h3>
-                        <p>Antimicrobial resistance is a growing global health threat. As antibiotics lose effectiveness, there is urgent need for therapies that can target resistant bacteria with greater precision. Bacteriophages are promising because they naturally infect bacteria and can be selected for narrow, intentional targeting.</p>
-                        <p>However, clinical use is still constrained by a major bottleneck: quickly identifying phages that will effectively lyse a specific patient isolate. This matching process is often labor intensive and time sensitive.</p>
-                    </section>
-
-                    <section class="content-section">
-                        <h3>What Team BATTLE is building</h3>
-                        <div class="card-grid two-up">
-                            <article class="info-card">
-                                <h4>1) LLM-supported phage generation</h4>
-                                <p>Investigate whether genome-scale language modeling can help generate viable candidate phages with lytic characteristics.</p>
-                            </article>
-                            <article class="info-card">
-                                <h4>2) Phage-host scoring</h4>
-                                <p>Develop models that predict infectivity likelihood using genomic and protein-level features from both phage and host.</p>
-                            </article>
-                            <article class="info-card">
-                                <h4>3) Interaction simulation</h4>
-                                <p>Model infection dynamics over time to estimate treatment-relevant outcomes such as kill curves and resistance behavior.</p>
-                            </article>
-                            <article class="info-card">
-                                <h4>4) Closed-loop validation</h4>
-                                <p>Use plaque assays, titer measurements, and growth/lysis experiments to validate and continuously refine model predictions.</p>
-                            </article>
-                        </div>
-                    </section>
-
-                    <section class="content-section">
-                        <h3>Research goals</h3>
-                        <ul class="styled-list">
-                            <li>Improve predictive accuracy for phage infectivity against <em>Staphylococcus aureus</em> strains.</li>
-                            <li>Move beyond genus-level matching toward more treatment-relevant quantitative predictions.</li>
-                            <li>Incorporate biological realism into model features, including resistance and defense-system considerations.</li>
-                            <li>Build a practical computational backbone that reduces expensive trial-and-error wet-lab screening.</li>
-                        </ul>
-                    </section>
-
-                    <section id="infographic" class="content-section">
-                        <h3>Research pipeline overview</h3>
-                        <div class="infographic-wrapper">
-                            <img src="assets/images/infographic.png" alt="BATTLE research infographic showing integrated computational and experimental workflow" />
-                        </div>
-                    </section>
-                </div>
-            </div>
-        </section>
-
-        <section id="footer">
-            <div class="container">
-                <div id="copyright" class="container">
-                    <ul class="links">
-                        <li>&copy; 2026 BATTLE Research Group. All rights reserved.</li>
-                        <li>Email: <a href="mailto:teambattle.gems@gmail.com">teambattle.gems@gmail.com</a></li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+<header id="header">
+    <div class="container">
+        <p id="logo"><a href="index.html">BATTLE</a><span class="logo-sub">Gemstone Honors Program · University of Maryland</span></p>
+        <nav id="nav" aria-label="Primary">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a class="active" href="research.html" aria-current="page">Research</a></li>
+                <li><a href="timeline.html">Progress</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
     </div>
+</header>
+
+<main id="main">
+
+    <div class="page-head">
+        <div class="container">
+            <h1>Research</h1>
+            <p class="lede">A phage that kills one strain of <em>Staphylococcus aureus</em> will often do nothing to the next one, so treating an infection means first finding a phage that works on the patient's particular strain. We are trying to make that faster.</p>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <h2>Why this is a problem</h2>
+            <div class="measure flow-3">
+                <p>Misuse and overuse of antibiotics has driven a rise in bacterial resistance, and new antibiotic development has not kept pace. Pushing a new antibiotic to market costs billions of dollars, and pharmaceutical companies do not see a return on a drug that is then held in reserve and barely used. The pipeline is drying up from both ends.</p>
+                <p>By 2050, antibiotic-resistant infections are projected to kill more people than cancer or diabetes do today. The burden falls heaviest on parts of sub-Saharan Africa and South and Southeast Asia, where limited access to resources leaves people facing infections that are untreated or untreatable.</p>
+                <p><em>Staphylococcus aureus</em> is one of the deadliest of these bacteria, with 1.1 million deaths a year attributable to antimicrobial resistance. Deaths from methicillin-resistant <em>S. aureus</em>, or MRSA, have more than doubled since 1990. It is a high priority pathogen, and it is the bug we work with.</p>
+                <!-- [CONFIRM] The 1.1M figure and the "more than doubled since 1990" line come from the
+                     Do Good showcase deck. Before this goes to a grant reviewer, add the citation for both. -->
+            </div>
+
+            <h3 class="flow-6">What a phage does</h3>
+            <div class="measure flow-3">
+                <p>A phage is a good type of virus that kills the bad bacteria causing an infection. Phage are natural predators of bacteria. They attach to specific receptors on the bacterial surface and inject their genome into the cell, which hijacks the cell's machinery to make copies of itself. The new phage are released when the bacterium bursts open, and they go on to infect the rest of the bacteria. That is the basis of phage therapy.</p>
+                <p>The limitation is how picky they are. <em>S. aureus</em> has many genetically distinct strains, and a given phage can usually only infect a few of them. Finding the right one for a patient is slow, and we are working on both ends of that problem. In the lab we collect samples from local environments where phage occur naturally, such as wastewater and cow's milk, and test what we isolate against our target bacteria. Computationally, we are working on modifying the genomes of known phage to broaden their host range, which would let us skip the hunt.</p>
+            </div>
+
+            <figure class="figure figure--dense">
+                <div class="scroller"><img src="assets/images/infographic.png" width="1200" height="900" loading="lazy" alt="Diagram of the BATTLE research pipeline, showing phage genome design, computational modelling of phage-bacteria dynamics, and experimental characterisation feeding into one another." /></div>
+                <p class="scroll-hint">Scroll sideways to see the full figure.</p>
+                <figcaption><b>Figure 1</b>The two sides of the team work as a loop. Experimental results inform our models, and model predictions guide the next round of experiments.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="section section--rule">
+        <div class="container">
+            <h2>Computational group</h2>
+            <p class="lede flow-2">Predicting how phage and bacterial populations behave over time, and designing new phage proteins we can screen on a computer before anyone makes them.</p>
+
+            <h3 class="flow-6">The tail fiber, and whether we can predict it</h3>
+            <div class="measure flow-3">
+                <p>A tail fiber is the part of the phage that touches the bacteria and decides whether it can infect them: three identical protein chains folded together, about twenty nanometres long. We predicted the shape of the tail fiber from our candidate phage, GRCS, using AlphaFold and nothing but the genome sequence. Templates were switched off, so the program could not copy an answer it already had.</p>
+                <p>The same protein from a closely related phage has been solved experimentally by X-ray crystallography. When we overlay our prediction onto that real structure, the average distance between corresponding atoms is 0.95 ångströms across 501 residues, which is less than the length of a single chemical bond. Folded as a single chain instead of a trimer it only got to 2.35 ångströms, so getting the number of chains right mattered more than anything else we changed.</p>
+                <p>This is a proof of concept that our pipeline can predict the full fold of a phage tail fiber accurately. It means we can screen new fiber designs on the computer before passing them to the experimental side, who can build the remodelled phage in the lab and test it against clinical strains.</p>
+            </div>
+
+            <figure class="figure figure-wide figure--native">
+                <img src="assets/media/tail-fiber-overlay.gif" width="520" height="422" loading="lazy" alt="Rotating overlay of the predicted GRCS tail fiber on the experimentally solved tail fiber of phage P68, showing the two structures tracing the same path." />
+                <figcaption><b>Figure 2</b>Our predicted GRCS_0016 tail fiber overlaid on the experimental structure from phage P68 (PDB 6IAB). The tan chains are the crystal structure; the blue is our prediction. Scale bar 50 Å.</figcaption>
+            </figure>
+            <!-- [CONFIRM] Colour assignment in the caption follows the showcase script, where the yellow
+                 fiber is described as the experimental one. Check it against the ChimeraX session. -->
+
+            <div class="measure flow-5">
+                <p>There are two limits on what this shows. The two phage differ at only 12 of the 647 positions in this protein, so it is close to a best case rather than a typical one, and it tells us nothing yet about sequences we design ourselves. The overlay also compares one chain of our trimer against one chain of the experimental structure, so we have not independently checked that the other two chains sit where they should.</p>
+            </div>
+
+            <h3 class="flow-6">Knowing when a design has failed</h3>
+            <div class="measure flow-3">
+                <p>We ran the prediction five times. Three runs built the trimer correctly and two did not. What is useful is how the failures looked: they still scored around 81 on per-residue confidence, which looks perfectly acceptable on its own, but their interface scores dropped by a factor of about thirty.</p>
+                <p>So if we want an automated check on whether a designed fiber will actually assemble, the interface score is the one to use. Per-residue confidence only answers whether the chain folds, and says nothing about whether the three chains come together. If we built the filter on per-residue confidence it would pass designs that never come together.</p>
+            </div>
+
+            <h3 class="flow-6">How much data there is to learn from</h3>
+            <div class="measure flow-3">
+                <p>Before training anything on natural tail fibers, we wanted to know how much there is to train on. We built a filtered corpus of public phage genomes and counted.</p>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <caption>Filtered corpus of public <em>Staphylococcus</em> phage genomes, INPHARED2 (November 2026 release).</caption>
+                    <thead>
+                        <tr><th scope="col">Quantity</th><th scope="col" class="num">Value</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Genomes in INPHARED2</td><td class="num">37,654</td></tr>
+                        <tr><td><em>Staphylococcus</em>-host genomes</td><td class="num">645</td></tr>
+                        <tr><td>Of those, predicted lytic</td><td class="num">272</td></tr>
+                        <tr><td>Protein sequences extracted from the lytic set</td><td class="num">41,433</td></tr>
+                        <tr><td>Proteins matching tail-fiber annotation keywords</td><td class="num">212</td></tr>
+                        <tr><td>Sequence families after clustering at 50% identity</td><td class="num">16</td></tr>
+                        <tr><td>Families covering 85% of detected proteins</td><td class="num">6</td></tr>
+                        <tr><td>Lytic genomes with a keyword-detected tail fiber</td><td class="num">105 of 272</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="measure flow-4">
+                <p>Two things come out of that. The first is that natural tail-fiber diversity in usable staph phage is small, sixteen families with six of them covering most of what we found, so if you want a specificity that is not already in the catalogue you have to design it rather than go looking. The second is that keyword annotation misses most of the data: 61% of lytic genomes have no tail fiber we can find from the annotation text at all. We are adding structure-based annotation to pick those up.</p>
+            </div>
+
+            <h3 class="flow-6">Population dynamics</h3>
+            <div class="measure flow-3">
+                <p>We use the experimental data from the plates to characterise phage–bacteria interactions in mathematical models. From a fit we can infer the phage's infection parameters: the latent period, which is the time between infection and the release of new phage, and the burst size, which is the number of new phage released from one infected bacterium.</p>
+                <p>The goal is to predict how phage and bacterial populations change over time, and to understand what makes some phage more effective than others. Parameters are estimated by Bayesian inference, so each one comes with an uncertainty attached rather than a single number that hides how sure we are.</p>
+                <p class="small muted">Resistance evolution is not yet part of the model. We plan to add it, but it is not in there now.</p>
+                <!-- [CONFIRM] Modeling group to confirm which parameters are free versus fixed in the current
+                     fit, and whether a resistance compartment has been implemented since this was written. -->
+            </div>
+
+            <figure class="figure figure--dense">
+                <div class="scroller"><img src="assets/images/modelingexplainer.png" width="1050" height="278" loading="lazy" alt="Schematic of the population model: bacteria grow logistically, free phage infect them to produce infected bacteria, infected bacteria lyse to release new phage, and all three pools decay naturally." /></div>
+                <p class="scroll-hint">Scroll sideways to see the full figure.</p>
+                <figcaption><b>Figure 3</b>The model we fit. Bacteria grow and are infected by free phage; infected bacteria burst and release more phage. Each arrow is one rate we are trying to pin down.</figcaption>
+            </figure>
+
+            <figure class="figure figure-wide">
+                <img src="assets/images/fit.png" width="1153" height="573" loading="lazy" alt="Phage concentration against time, with observed one-step growth data points, a band of fitted posterior model samples, and the best posterior draw as a solid curve." />
+                <figcaption><b>Figure 4</b>A one-step growth curve fitted to our own data. The points are counts we measured, the grey curves are samples from the posterior, and the red curve is the best draw.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="section section--rule">
+        <div class="container">
+            <h2>Experimental group</h2>
+            <p class="lede flow-2">Characterising how phage and bacteria grow, interact and respond to one another, which is what the computational side is trying to predict.</p>
+
+            <div class="measure flow-4">
+                <p>We test phage GRCS against a panel of <em>S. aureus</em> strains using plaque assays, titering, serial dilution, growth curves and efficiency-of-plating comparisons. Each white spot on a plate represents dozens of phage particles, and the numbers mark increasing amounts of phage. Of the three strains we have run so far, Newman is the least susceptible and NRS382 is the most. Every phage has particular strains it works best against, which is exactly why matching one to a patient is hard.</p>
+                <p>We have also collected 75 clinical isolates from a group of local hospitals in Maryland. These are samples taken from infections in real patients, and they are what we want to test engineered phage against. Every public staph phage genome is labelled only at species level, and the strain names that appear in those records are propagation strains rather than a host range, so there is no public strain-resolved host-range dataset for these phage. Building one is what would let us find out whether our predictions are right.</p>
+            </div>
+
+            <figure class="figure figure-wide">
+                <img src="assets/images/phage-lysis-plates.png" width="1200" height="900" loading="lazy" alt="Agar plates from a phage lysis challenge, showing clear round zones where phage GRCS has killed the Staphylococcus aureus lawn at successive dilutions." />
+                <figcaption><b>Figure 5</b>Phage GRCS spotted against <em>S. aureus</em> at a dilution series. Each clear zone is a kill.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="section section--rule">
+        <div class="container">
+            <h2>What we want to release</h2>
+            <ul class="list">
+                <li>The design and filtering pipeline, with a tutorial, so another group can run the structural check on their own candidate sequences.</li>
+                <li>A benchmark for structure-prediction confidence scores, with decoy tiers, metrics and seeds. Nothing like it exists publicly, which is why we had to work out the metric ourselves.</li>
+                <li>The efficiency-of-plating matrix across our clinical isolates, released as a dataset.</li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer id="footer">
+    <div class="container">
+        <div>
+            <p class="flabel">Team BATTLE</p>
+            <p>Gemstone Honors Program<br />University of Maryland, College Park</p>
+        </div>
+        <div>
+            <p class="flabel">Contact</p>
+            <ul>
+                <li><a href="mailto:teambattle.gems@gmail.com">teambattle.gems@gmail.com</a></li>
+                <li><a href="https://www.instagram.com/gemsteambattle/">Instagram, @gemsteambattle</a></li>
+            </ul>
+        </div>
+        <div>
+            <p class="flabel">Pages</p>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="timeline.html">Progress</a></li>
+                <li><a href="team.html">Team</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="container">
+        <p class="colophon">© 2026 Team BATTLE · Gemstone Honors Program, University of Maryland</p>
+    </div>
+</footer>
+
 </body>
 </html>
