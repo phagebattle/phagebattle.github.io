@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://phagebattle.github.io/sitemap.xml
